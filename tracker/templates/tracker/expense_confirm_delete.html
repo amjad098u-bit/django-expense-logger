@@ -1,0 +1,18 @@
+{% extends 'tracker/base.html' %}
+{% block title %}Delete Expense | Expense Logger{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+    <h1 class="text-lg font-bold mb-2">Delete Expense</h1>
+    <p class="text-sm text-slate-600 mb-6">
+        Are you sure you want to delete <strong>{{ expense.title }}</strong> (₹{{ expense.amount }})?
+    </p>
+    <form method="post" class="flex items-center gap-3">
+        {% csrf_token %}
+        <button type="submit" class="bg-rose-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-rose-700">
+            Yes, Delete
+        </button>
+        <a href="{% url 'dashboard' %}" class="text-sm text-slate-500 hover:underline">Cancel</a>
+    </form>
+</div>
+{% endblock %}

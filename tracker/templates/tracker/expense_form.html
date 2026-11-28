@@ -1,0 +1,26 @@
+{% extends 'tracker/base.html' %}
+{% block title %}{{ action }} Expense | Expense Logger{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+    <h1 class="text-xl font-bold mb-4">{{ action }} Expense</h1>
+    <form method="post" class="space-y-4">
+        {% csrf_token %}
+        {% for field in form %}
+            <div>
+                <label class="block text-sm font-medium mb-1">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <p class="text-xs text-rose-600 mt-1">{{ field.errors|striptags }}</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <div class="flex items-center gap-3 pt-2">
+            <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700">
+                Save Expense
+            </button>
+            <a href="{% url 'dashboard' %}" class="text-sm text-slate-500 hover:underline">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
